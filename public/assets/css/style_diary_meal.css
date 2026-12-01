@@ -1,0 +1,703 @@
+body {
+    background-image: url("../img/diary/background_food.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: top center;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+.blur {
+    position: relative;
+    z-index: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    backdrop-filter: blur(15px);
+
+    height: 900px;
+    margin: 60px 0 60px 60px;
+}
+
+section .wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.diary_layout {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    max-width: 1920px;
+    height: auto;
+
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.summary_panel {
+    width: 100%;
+    max-width: 710px;
+    height: 1080px;
+}
+
+.meals_panel {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+
+    margin: 60px 60px 60px 0;
+
+    background-color: white;
+
+    max-height: 900px;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+}
+
+.food_name {
+    box-sizing: border-box;
+
+    width: calc(100% - 80px);
+    max-width: 650px;
+    height: 40px;
+
+    margin-top: 40px;
+    padding: 0 15px;
+
+    border: 1px solid #214E31;
+    border-radius: 20px;
+
+    color: #5B5B5B;
+    background-color: #E8E8E7;
+
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: left;
+}
+
+.iconic_hert {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    margin: 20px 40px 15px auto;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.iconic_hert img {
+    display: block;
+
+    width: 35px;
+    height: 35px;
+
+    object-fit: contain;
+}
+
+#search-results {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    box-sizing: border-box;
+
+    width: calc(100% - 80px);
+    max-height: 280px;
+
+    margin: 0 auto 20px;
+    padding: 0;
+
+    gap: 8px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#search-results .search_product_row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 auto;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 5px 12px;
+
+    background-color: #F5F5F3;
+
+    border: 1px solid #E0E0E0;
+    border-radius: 26px;
+
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#search-results .search_product_row:hover {
+    background-color: #FFF7EF;
+    border-color: #F0A128;
+}
+
+#search-results .search_product_name {
+    display: block;
+
+    flex: 1;
+    min-width: 0;
+
+    padding: 10px 5px;
+
+    border: none;
+    background: transparent;
+
+    color: #333333;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+#search-results .search_product_name:hover {
+    color: #D64500;
+}
+
+#search-results .search_favorite_button {
+    display: flex;
+
+    flex: 0 0 38px;
+
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: 38px;
+    height: 38px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #999999;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: color 0.2s, transform 0.2s;
+}
+
+#search-results .search_favorite_button:hover {
+    color: #D64500;
+    transform: scale(1.15);
+}
+
+#search-results .search_favorite_button.favorite_added {
+    color: #D64500;
+    cursor: default;
+    transform: none;
+}
+
+#search-results > p {
+    margin: 0;
+    padding: 15px;
+
+    color: #777777;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    text-align: center;
+}
+
+#search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+#search-results::-webkit-scrollbar-thumb {
+    background-color: #cccccc;
+    border-radius: 10px;
+}
+
+#search-results::-webkit-scrollbar-track {
+    background-color: #f5f5f5;
+}
+
+.favorites_modal {
+    display: none;
+
+    position: fixed;
+    z-index: 1000;
+
+    inset: 0;
+
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.favorites_modal.active {
+    display: flex;
+}
+
+
+.favorites_modal_content {
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 450px;
+    max-height: 85vh;
+
+    padding: 35px;
+
+    overflow-y: auto;
+
+    background-color: white;
+    border-radius: 20px;
+}
+
+.favorites_modal_content h2 {
+    margin: 0 0 25px;
+
+    color: #333333;
+
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.favorites_close {
+    position: absolute;
+
+    top: 10px;
+    right: 18px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #555555;
+
+    font-size: 32px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.favorites_close:hover {
+    color: #D64500;
+}
+
+.favorites_list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.favorite_item {
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 12px 15px;
+
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+
+    background-color: white;
+
+    color: #333333;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.favorite_item:hover {
+    background-color: #FFF7EF;
+    border-color: #F0A128;
+}
+
+.favorite_item.selected {
+    border-color: #D64500;
+    background-color: #fff1e9;
+}
+
+#favorite-selected-food {
+    margin-bottom: 15px;
+}
+
+#favorite-grams {
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+
+#favorite-add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.kk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 65px;
+}
+
+.kk > p:first-child {
+    color: white;
+    font-size: 6rem;
+}
+
+.kk > p:last-child {
+    color: white;
+    font-size: 2.25rem;
+}
+
+.kpfc {
+    display: flex;
+    gap: 40px;
+}
+
+.kpfc > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.kpfc > div > p:first-child {
+    color: white;
+    font-size: 2.5rem;
+}
+
+.kpfc > div > p:last-child {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.breakfest {
+    display: flex;
+    flex-direction: column;
+
+    padding: 50px 100px;
+}
+
+.breakfest > p {
+    padding-bottom: 40px;
+
+    font-size: 2rem;
+}
+
+.breakfest_food {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 15px 0;
+}
+
+.breakfest_food p {
+    font-size: 1.25rem;
+}
+
+.input_gr {
+    box-sizing: border-box;
+
+    width: 60px;
+    height: 16px;
+
+    margin: 0 8px;
+    padding: 10px 14px;
+
+    border: 1px solid #000000;
+    border-radius: 8px;
+}
+
+.breakfest_submit {
+    max-width: 330px;
+
+    margin: 120px auto 0;
+    padding: 10px 25px;
+
+    border: none;
+    border-radius: 30px;
+
+    background-color: #F0A128;
+    color: white;
+
+    font-size: 1.25rem;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+
+    .kk p:first-child {
+        font-size: 5rem;
+    }
+
+    .kk p:last-child {
+        font-size: 2rem;
+    }
+
+    .kpfc > div p:first-child {
+        font-size: 2.25rem;
+    }
+
+    .kpfc > div p:last-child {
+        font-size: 1.35rem;
+    }
+
+    .food_name {
+        width: 90%;
+        max-width: 550px;
+
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    #search-results {
+        width: 90%;
+    }
+
+    .breakfest {
+        padding: 40px 60px;
+    }
+
+    .breakfest > p {
+        font-size: 1.75rem;
+        padding-bottom: 30px;
+    }
+
+    .breakfest_food p {
+        font-size: 1.1rem;
+    }
+
+    .breakfest_submit {
+        margin-top: 80px;
+
+        padding: 12px 30px;
+
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 800px) {
+
+    .diary_layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .summary_panel,
+    .meals_panel {
+        width: 100%;
+        max-width: 600px;
+
+        height: 300px;
+
+        margin: 0 15px;
+    }
+
+    .meals_panel {
+        max-height: none;
+        height: auto;
+
+        padding-bottom: 30px;
+    }
+
+    .blur {
+        height: 300px;
+
+        margin: 0 auto;
+        padding: 25px 15px;
+    }
+
+    .kk p:first-child {
+        font-size: 4rem;
+    }
+
+    .kk p:last-child {
+        font-size: 1.75rem;
+    }
+
+    .kpfc {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 25px;
+    }
+
+    .kpfc > div p:first-child {
+        font-size: 2rem;
+    }
+
+    .kpfc > div p:last-child {
+        font-size: 1.25rem;
+    }
+
+    .food_name {
+        width: 95%;
+        max-width: 500px;
+
+        height: 48px;
+
+        font-size: 1.15rem;
+    }
+
+    .iconic_hert {
+        margin: 15px 20px 15px auto;
+    }
+
+    #search-results {
+        width: calc(100% - 40px);
+        max-height: 250px;
+    }
+
+    .breakfest {
+        padding: 30px 25px;
+    }
+
+    .breakfest > p {
+        font-size: 1.6rem;
+        padding-bottom: 25px;
+    }
+
+    .breakfest_food {
+        padding: 12px 0;
+    }
+
+    .breakfest_food p {
+        font-size: 1.1rem;
+    }
+
+    .breakfest_submit {
+        margin-top: 60px;
+
+        padding: 12px 25px;
+
+        font-size: 1.1rem;
+    }
+
+    .favorites_modal_content {
+        max-width: 420px;
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .kk p:first-child {
+        font-size: 3.25rem;
+    }
+
+    .kk p:last-child {
+        font-size: 1.5rem;
+    }
+
+    .kpfc > div p:first-child {
+        font-size: 1.75rem;
+    }
+
+    .kpfc > div p:last-child {
+        font-size: 1.15rem;
+    }
+
+    .kpfc {
+        gap: 20px;
+    }
+
+    .food_name {
+        width: 95%;
+        height: 50px;
+
+        font-size: 1.1rem;
+    }
+
+    #search-results {
+        width: 95%;
+    }
+
+    #search-results .search_product_name {
+        font-size: 13px;
+    }
+
+    #search-results .search_favorite_button {
+        font-size: 23px;
+    }
+
+    .breakfest > p {
+        font-size: 1.45rem;
+        padding-bottom: 20px;
+    }
+
+    .breakfest_food p {
+        font-size: 1rem;
+    }
+
+    .breakfest_submit {
+        margin-top: 50px;
+
+        padding: 10px 20px;
+
+        font-size: 1rem;
+    }
+
+    .header_nav > a {
+        margin: 12px 6px;
+        font-size: 0.95rem;
+    }
+
+    .favorites_modal_content {
+        padding: 30px 15px;
+    }
+}

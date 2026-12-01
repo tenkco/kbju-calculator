@@ -1,0 +1,360 @@
+.diary_layout {
+    display: flex;
+    max-width: 1920px;
+    margin: 0 auto;
+    height: 91vh;
+}
+
+.summary_panel {
+    width: 710px;
+}
+
+.background_img {
+    background-image: url(../img/diary/background.png);
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: top center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.blur {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(15px);
+    width: 550px;
+    height: 800px;
+    margin: 0 auto;
+    z-index: 1;
+}
+
+.kk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 65px;
+}
+
+.kk>p:first-child {
+    font-size: 6rem;
+    color: white;
+}
+
+.kk>p:last-child {
+    font-size: 2.25rem;
+    color: white;
+}
+
+.kpfc {
+    display: flex;
+    gap: 40px;
+}
+
+.kpfc>div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.kpfc>div>p:first-child {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.kpfc>div>p:last-child {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.meals_panel {
+    flex: 1;
+    padding: 60px 40px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.week {
+    display: flex;
+    gap: 25px;
+    margin: 30px 20px;
+    justify-content: space-between;
+}
+
+.date_item {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background-color: #EDBFC2;
+    color: #000;
+}
+
+.date_item.active {
+    background-color: #F0A128;
+}
+
+.meal_list {
+    display: flex;
+    flex-direction: column;
+    gap: 90px;
+}
+
+.meal_card {
+    padding: 20px;
+}
+
+.meal_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.meal_title {
+    font-size: 2.25rem;
+    color: black;
+}
+
+.add_meal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    font-size: 2.25rem;
+    color: black;
+    text-decoration: none;
+}
+
+.meal_nutrients {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+
+}
+
+.meal_nutrients>div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.meal_nutrients p {
+    font-size: 1.25rem;
+    color: black;
+}
+
+.date_item.has-food {
+    background-color: #F28C28;
+}
+
+.date_item.no-food {
+    background-color: #FFD84D;
+}
+
+.date_item.selected {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+.food_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.breakfest_submit {
+    background-color: #F0A128;
+    color: white;
+    font-size: 0.8rem;
+    text-decoration: none;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 30px;
+}
+
+/* Даты недели */
+.week_dates {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Блок огонька */
+.streak_info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+.streak_fire {
+    font-size: 32px;
+}
+
+.streak_text p {
+    margin: 0;
+}
+
+.streak_text p:first-child {
+    font-size: 15px;
+}
+
+.streak_text strong {
+    font-size: 18px;
+}
+
+.streak_text p:last-child {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+@media (max-width: 1280px) {
+
+    .summary_panel {
+        width: auto;
+    }
+
+    .blur {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        backdrop-filter: blur(15px);
+        width: 550px;
+        height: 50vh;
+        padding-bottom: 20px;
+        margin: 0 auto;
+        z-index: 1;
+    }
+
+    .diary_layout {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .kpfc {
+        gap: 30px;
+    }
+
+    .meals_panel {
+        padding: 40px 30px;
+        justify-content: center;
+    }
+
+    .meal_title {
+        font-size: 2rem;
+    }
+
+    .add_meal {
+        width: 34px;
+        height: 34px;
+    }
+
+    .date_item {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 800px) {
+    .diary_layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .summary_panel,
+    .meals_panel {
+        width: 100%;
+    }
+
+    .blur {
+        max-width: 95%;
+        min-height: 450px;
+        margin: 0 auto;
+    }
+
+    .kpfc {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .week {
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .date_item {
+        width: 32px;
+        height: 32px;
+    }
+
+    .meal_list {
+        gap: 60px;
+    }
+
+    .meal_card {
+        padding: 16px;
+    }
+
+    .add_meal {
+        width: 30px;
+        height: 30px;
+    }
+
+    .meal_nutrients {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .blur {
+        justify-content: center;
+        height: 1vh;
+        max-width: 70%;
+    }
+
+    .week {
+        gap: 10px;
+    }
+
+    .date_item {
+        width: 28px;
+        height: 28px;
+    }
+
+    .add_meal {
+        width: 28px;
+        height: 28px;
+    }
+
+    .meal_list {
+        gap: 50px;
+    }
+
+    .meal_card {
+        padding: 12px;
+    }
+
+    .header_nav>a {
+        margin: 12px 6px;
+    }
+}
